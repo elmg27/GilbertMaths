@@ -1,0 +1,74 @@
+<html>
+
+  <style>
+    .heading {
+      font-family: 'Lucida Console', monospace ;
+      color: green ;
+      font-size: 40px ;
+      text-align: center
+    }
+
+    a.link:link, a.link:visited {
+      font-family: 'Lucida Console', monospace ;
+      color: seagreen ;
+      font-size: 18px ;
+      text-align: center;
+      display: block;
+      width: fit-content;
+      margin: auto;
+    }
+
+
+    a.link:hover {
+      color: rgb(0, 0, 0) ;
+    }
+
+    .subheading {
+        font-family: 'Lucida Console', monospace ;
+      color: black ;
+      font-size: 30px ;
+      text-align: center
+    }
+
+  </style>
+
+  <body>
+    <h1 class = heading >Tasks: </h1>
+    <br><br>
+    <a 
+    style = 'text-decoration: none;'
+    class = link href = '/task?subtopicID=0'>Mistakes Task</a>
+
+    {% for i in list %}
+      <div>
+        <h4 class = subheading >{{i[0]}}</h4>
+
+        {% for j in i[2] %}
+
+          <div>
+            <a 
+            style = 'text-decoration: none;'
+            class = 'link' href = '/task?subtopicID={{j[0]}}'>{{j[1]}}</a>
+          </div>
+
+        {% endfor %}
+
+        <a 
+        style = 'text-decoration: none; color: darkblue'
+        class = 'link' href = '/resources?topic={{i[1]}}'>{{i[0]}} Resources</a>
+      <br><br>
+      </div>
+    {% endfor %}
+    <br><br>
+
+    <a 
+    style = 'color: black;'
+    class = link href = '/profile'>Back to dashboard</a>
+
+    <a 
+    style = 'color: black;'
+    class = link href = '/'>Logout</a>
+
+
+  </body>
+</html>

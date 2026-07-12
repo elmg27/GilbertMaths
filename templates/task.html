@@ -1,0 +1,122 @@
+<html>
+
+
+<style>
+    math-field::part(menu-toggle) {
+            display: none;
+          }
+
+    .heading {
+      font-family: 'Lucida Console', monospace ;
+      color: green ;
+      font-size: 40px ;
+      text-align: center
+    }
+
+    .question {
+        font-family: 'Lucida Console', monospace;
+        color: black;
+        font-size: 15px;
+        text-align: center;
+    }
+
+    .result {
+        font-family: 'Lucida Console', monospace;
+        color: darkblue;
+        font-size: 15px;
+        text-align: center;
+    }
+
+    .button {
+        font-family: 'Lucida Console', monospace;
+        color: black;
+        font-size: 20px;
+        text-align: center;
+    }
+
+    a.link:link, a.link:visited {
+      font-family: 'Lucida Console', monospace ;
+      color: black ;
+      font-size: 18px ;
+      text-align: center;
+      display: block;
+      width: fit-content;
+      margin: auto;
+    }
+
+</style>
+
+    <body>
+        <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+        <script type="text/javascript" async
+        src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+
+
+        <script defer src="//unpkg.com/mathlive"></script>
+
+        {% if questions == -1 %}
+
+            <p class = 'result'> You have not done enough tasks for Mistakes </p>
+        
+        {% else %}
+            <h1 class = 'heading'>{{subtopicname}}</h1>
+            <form method='POST'>
+            <br><br>
+            {% for i in questions %}
+                <div>
+                    <form method='POST'>
+                    <p  class = 'question' >{{i[3]}}. {{i[0]}}</p>
+                    
+                    
+
+                    <math-field placeholder = 'Answer' 
+                    oninput = 'getMathValue("input{{i[3]}}")' 
+                    id = 'input{{i[3]}}' 
+                    style = 'margin-left: 38%; width: 300px;'
+                    >
+
+                    </math-field>
+
+                    <input type = 'hidden' 
+                    name = 'answer{{i[3]}}' 
+                    id = 'answer{{i[3]}}' 
+                    type = 'text' 
+        >
+
+                    <br><br>
+                </div>
+            {% endfor %}
+
+
+            {% if done == False %}
+                <input class = 'button ' name='submit' type='submit' style = 'margin-left: 47%;'>
+            {% endif %}
+
+            </form>
+            
+            <p style = 'font-size: 30px;' class = 'heading'>{{message2}}</p>
+            <p style = 'font-size: 30px;' class = 'heading'>{{score}} {{percentage}}</p>
+            <br><br>
+            {% for i in message %}
+                <div>
+                    <p class = 'question'>{{i[1]}}. {{i[0]}}</p>
+                    <p class = 'result'> {{i[2]}}</p>
+                    <p class = 'result'> {{i[3]}}</p>
+                    <br><br>
+                </div>
+            {% endfor %}
+
+            <a class = 'link' href = '\tasklist'> Back to tasks</a>
+
+        {% endif %}
+
+        <script>
+            function getMathValue(id){
+                console.log(id)
+                let value = document.getElementById(id).value.replace('\\imaginaryI', 'i')
+                document.getElementById(id.replace('input', 'answer')).value = value
+                console.log(value)
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,70 @@
+<html>
+
+    <style>
+        .heading {
+      font-family: 'Lucida Console', monospace ;
+      color: green ;
+      font-size: 40px ;
+      text-align: center
+    }
+
+    a.PMT:link, a.PMT:visited {
+      font-family: 'Lucida Console', monospace ;
+      color: mediumaquamarine ;
+      font-size: 25px ;
+      text-align: center;
+      display: block;
+    width: fit-content;
+    margin: auto;
+    }
+
+
+    a.PMT:hover {
+      color: rgb(0, 0, 0) ;
+    }
+
+    .subheading {
+      font-family: 'Lucida Console', monospace ;
+      color: mediumaquamarine ;
+      font-size: 25px ;
+      text-align: center
+    }
+
+    .pages {
+      font-family: 'Lucida Console', monospace ;
+      color: darkblue ;
+      font-size: 20px ;
+      text-align: center
+    }
+
+    a.link:link, a.link:visited {
+      font-family: 'Lucida Console', monospace ;
+      color: black ;
+      font-size: 18px ;
+      text-align: center;
+      display: block;
+      width: fit-content;
+      margin: auto;
+    }
+
+    </style>
+
+    <body>
+        <h1 class = 'heading'>{{list[0]}} Resources </h1>
+
+        <a style = 'text-decoration: none;' class = PMT href= {{list[1]}}>PMT Cheat Sheet</a>
+        <a style = 'text-decoration: none;' class = PMT href= {{list[2]}}>PMT Question Sheet</a>
+
+        <br><br>
+
+        <p class = 'subheading' >Core Pure 1 Textbook Pages:</p>
+        {% for i in textbookpages %}
+          <p class = 'pages'>{{i[0]}} -- {{i[1]}}</p>
+        {% endfor %}
+
+        <br><br>
+        
+        <a class = 'link' href = '\tasklist'> Back to tasks</a>
+
+    </body>
+</html>

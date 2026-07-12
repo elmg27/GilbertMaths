@@ -1,0 +1,138 @@
+<html>
+
+<style>
+  .heading {
+      font-family: 'Lucida Console', monospace ;
+      color: green ;
+      font-size: 40px ;
+      text-align: center
+    }
+
+  .info {
+    font-family: 'Lucida Console', monospace;
+    color: darkblue;
+    font-size: 15px;
+    display: inline;
+
+  }
+
+  .input {
+    font-family: 'Lucida Console', monospace ;
+      color: darkblue ;
+      font-size: 20px ;
+      display: inline-block;
+  }
+  
+  a.link:link, a.link:visited {
+      font-family: 'Lucida Console', monospace ;
+      color: seagreen ;
+      font-size: 18px ;
+    }
+
+
+    a.link:hover {
+      color: rgb(0, 0, 0) ;
+    }
+
+</style>
+
+<body >
+
+  <div
+  style = 'position: absolute;
+  top: 46.5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 420px;
+  height: 550px;
+  padding: 15px;
+  background-color: lightgray;'>
+
+  <h1 class = 'heading'>Sign Up</h1>
+
+  <form method='POST'>
+
+  <input  
+  style = 'position: absolute;
+  top: 26%;
+  left: 50%;
+  transform: translate(-50%, -50%);'
+  class = 'input' name = 'fnam' type = 'text' placeholder = 'enter first name' autocomplete = 'off'>
+
+
+  <input 
+  style = 'position: absolute;
+  top: 34%;
+  left: 50%;
+  transform: translate(-50%, -50%);'
+  class = 'input' name = 'snam' type = 'text' placeholder = 'enter last name' autocomplete = 'off'>
+
+
+  
+  <input 
+  style = 'position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);'
+  class = 'input' name = 'email' type = 'text' placeholder = 'enter email' autocomplete = 'off'>
+  
+  
+  
+  <input 
+  style = 'position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);'
+  class = 'input' name = 'password' type = 'password' placeholder = 'enter password'>
+  
+  <p class = 'info' 
+  style = '
+  position: absolute;
+  top: 58%;
+  left: 50%;
+  transform: translate(-50%, -50%);'  > 
+  must have 8+ characters and a special character
+
+<br><br>
+<br><br>
+
+  <input name='submit' type='submit' class = 'input'
+  style = 'position: absolute;
+  top: 88%;
+  left: 50%;
+  transform: translate(-50%, -50%);'>
+
+    </form>
+
+  {% for i in message %}
+    <pre
+    style = "font-family: 'Lucida Console', monospace ;
+  color: red ;
+  font-size: 13px ;
+  position: absolute;
+  top: 80%;
+  left: 50%;
+  transform: translate(-50%, -50%);"
+    >{{i}}
+  {% endfor %}
+
+
+  <a
+  style = 'position: absolute;
+  top: 90%;
+  left: 23%;
+  transform: translate(-50%, -50%);' 
+  class = 'link' href = '/login'>Login</a>
+
+
+  <a 
+  style = 'position: absolute;
+  top: 93%;
+  left: 21.5%;
+  transform: translate(-50%, -50%);'
+  class = 'link' href = '/'>Home</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<html>
+
+<style>
+
+  .heading {
+      font-family: 'Lucida Console', monospace ;
+      color: green ;
+      font-size: 40px ;
+      text-align: center
+    }
+
+  .input {
+    font-family: 'Lucida Console', monospace ;
+      color: darkblue ;
+      font-size: 20px ;
+      display: inline-block;
+  }
+  
+  a.link:link, a.link:visited {
+      font-family: 'Lucida Console', monospace ;
+      color: seagreen ;
+      font-size: 18px ;
+    }
+
+
+    a.link:hover {
+      color: rgb(0, 0, 0) ;
+    }
+
+</style>
+
+<body>
+  <div 
+  style = 'position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 420px;
+  height: 420px;
+  padding: 15px;
+  background-color: lightgray;'
+ >
+
+  <h1 class = 'heading'>Login</h1>
+  <br><br>
+  <form method = 'POST'>
+
+  <input 
+  style = 'position: absolute;
+  top: 39%;
+  left: 50%;
+  transform: translate(-50%, -50%);'
+  class = 'input' name = 'email' type = 'text' placeholder = 'enter email' autocomplete = 'off'>
+
+    <br><br>
+
+  <input 
+  style = 'position: absolute;
+  top: 47%;
+  left: 50%;
+  transform: translate(-50%, -50%);'
+  class = 'input' name = 'password' type = 'password' placeholder = 'enter password'>
+
+    <br><br>
+
+  <input 
+  style = 'position: absolute;
+  top: 64%;
+  left: 50%;
+  transform: translate(-50%, -50%);'
+  class = 'input' name = 'submit' type = submit>
+
+  </form>
+
+  <p 
+  style = "font-family: 'Lucida Console', monospace ;
+  color: red ;
+  font-size: 13px ;
+  position: absolute;
+  top: 50%;
+  left: 46%;
+  transform: translate(-50%, -50%);">
+  {{message}}</p>
+
+  <br><br>
+  <a 
+  style = 'position: absolute;
+  top: 78%;
+  left: 25%;
+  transform: translate(-50%, -50%);'
+  class = 'link' href = '/register'>Sign up</a>
+
+  <br><br>
+
+  <a 
+  style = 'position: absolute;
+  top: 82%;
+  left: 21.5%;
+  transform: translate(-50%, -50%);'
+  class = 'link' href = '/'>Home</a>
+
+</div>
+
+</body>
+</html>

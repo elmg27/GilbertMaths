@@ -1,0 +1,108 @@
+<html>
+
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .heading {
+            font-family: 'Lucida Console', monospace;
+            color: green;
+            font-size: 40px;
+            text-align: center;
+        }
+
+        .stats {
+            font-family: 'Lucida Console', monospace;
+            color: darkblue;
+            font-size: 20px;
+            margin-left: 30%;
+
+        }
+
+        a.link:link,
+        a.link:visited {
+            font-family: 'Lucida Console', monospace;
+            color: darkblue;
+            font-size: 30px;
+            text-align: center;
+            display: block;
+            width: fit-content;
+            margin: auto;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 4px solid darkblue;
+            margin-top: 8%;
+        }
+
+        a.link:hover {
+            color: black;
+        }
+
+        #chart-container {
+    width: 200px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+    </style>
+</head>
+
+<body>
+    <h1 class="heading"> {{message}} </h1>
+
+    <div style = 
+    'display: flex;           
+    align-items: flex-start; 
+    justify-content: center; 
+    gap: 100px;               
+    margin-top: 3%;'>
+      <div style = 'text-align: left; width: 420px;'>
+          <p class='stats' style='font-size: 30px; '> Your Stats: </p>
+          <p class='stats'> Tasks completed: {{green + orange + red}}/{{totalTasks}}</p>
+          <p class='stats'> 100%: {{green}}</p>
+          <p class='stats'> 70% or higher: {{orange}}</p>
+          <p class='stats'> Less than 70%: {{red}}</p>
+      </div>
+
+      <div id='chart-container' style = 'margin-top: 4.5%;'>
+          <canvas id="myPieChart"></canvas>
+      </div>
+
+    </div>
+
+    <a href='\tasklist' class='link'>Tasks</a>
+
+    <br><br>
+
+    <a style = 
+      'font-family: "Lucida Console", monospace ;
+      color: black ;
+      font-size: 18px ;
+      text-align: center;
+      display: block;
+      width: fit-content;
+      margin: auto;'
+    href = '/'>Logout</a>
+
+    <script>
+        const ctx = document.getElementById('myPieChart').getContext('2d');
+
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['100%', '>=70%', '<70%', 'Incomplete'],
+                datasets: [{
+                    data: [{{green}}, {{orange}}, {{red}}, {{grey}}], 
+                    backgroundColor: ['#008000', '#FFA500', '#FF0000', '#808080']
+                }]
+            },
+            options: {
+                responsive: false,
+                maintainAspectRatio: false
+            }
+        });
+    </script>
+</body>
+
+</html>
